@@ -278,7 +278,7 @@ def do_daily_main(gemColor: str):
     open_menu()
     return
 
-def open_farm(farm_image_path: str, farm_image_stop_path: str):
+def open_farm(farm_image_path: str, farm_image_stop_path: str, solo: bool = False):
     if "buttons/af-" in farm_image_path:
         wait_n_click('./imgs/buttons/arcane-power-field.png')
     elif "buttons/sf-" in farm_image_path:
@@ -295,14 +295,14 @@ def open_farm(farm_image_path: str, farm_image_stop_path: str):
     time.sleep(0.5)
     found_no_party = locate('./imgs/buttons/af-no-party.png')
 
-    if found_no_party:  # same as "if found_no_party == True"
+    if found_no_party or solo:  # same as "if found_no_party == True"
         wait_n_click('./imgs/buttons/create.png')
         put_cursor_away()
+        if solo:
+            wait_n_click('./imgs/buttons/permission_party.png')
         wait_n_click('./imgs/buttons/create-orange.png')
         wait('./imgs/buttons/forged.png', confidence=0.85, sleep=1)
         wait_n_click('./imgs/buttons/close-menu.png', wait=3)
-        wait_n_click('./imgs/buttons/auto-battle.png')
-        put_cursor_away()
         wait_n_click('./imgs/buttons/auto-battle.png')
         wait_n_click('./imgs/buttons/start.png')
         return
@@ -354,7 +354,7 @@ def do_overnight_farming():
     open_change_character(farm_data['imgUrl']) 
     open_menu()
     open_dungeons()
-    open_farm(farm_data['farmImgUrl'], farm_data['searchStopImgUrl'])
+    open_farm(farm_data['farmImgUrl'], farm_data['searchStopImgUrl'], farm_data.get('solo', False))
     return
    
 def farm_red_meso():
