@@ -38,7 +38,7 @@ def main():
         # search_char(char['imgUrl'])
         print(char['imgUrl'])
         open_change_character(char['imgUrl'])
-        do_daily_main(char['gemColor'])
+        do_daily_main(char['gemColor'], char.get('doDailyQuest', True))
     
     # 47.35 mins
     for char in alt_data:
@@ -257,10 +257,9 @@ def open_daily_quest():
     wait_n_click('./imgs/buttons/confirm.png', timeout=1200, wait=4)
     wait_n_click('./imgs/buttons/close.png', wait=1)
     put_cursor_away()
-    wait_n_click('./imgs/buttons/close-menu.png',)
     return
 
-def do_daily_main(gemColor: str):
+def do_daily_main(gemColor: str, do_daily_quest: bool):
     open_menu()
     open_guild(True)
     open_mail()
@@ -273,7 +272,9 @@ def do_daily_main(gemColor: str):
     open_mini_dungeon()
     open_menu()
     open_tasks_main()
-    open_daily_quest()
+    if do_daily_quest:
+        open_daily_quest()
+    wait_n_click('./imgs/buttons/close-menu.png',)
     open_mail()
     open_menu()
     return
