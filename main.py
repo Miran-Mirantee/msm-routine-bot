@@ -92,7 +92,7 @@ def open_elite_dungeon(elite_lvl: int | None):
     wait_n_click('./imgs/buttons/elite-dungeon-enter.png')
     wait_n_click('./imgs/buttons/confirm.png')
     # wait_n_click('./imgs/buttons/elite-dungeon-start.png')
-    wait_n_click('./imgs/buttons/elite-dungeon-go-to-menu.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png')
     wait_n_click('./imgs/buttons/back.png')
     return
 
@@ -100,7 +100,7 @@ def open_daily_dungeon():
     wait_n_click('./imgs/buttons/daily-dungeon.png')
     wait_n_click('./imgs/buttons/enter.png')
     wait_n_click('./imgs/buttons/confirm.png')
-    wait_n_click('./imgs/buttons/daily-dungeon-exit.png')
+    wait_n_click('./imgs/buttons/exit.png')
     return
 
 def open_mail(): 
@@ -167,14 +167,14 @@ def open_elite_dungeon_main():
     wait_n_click('./imgs/buttons/elite-dungeon-create-room.png')
     wait_n_click('./imgs/buttons/confirm.png')
     wait_n_click('./imgs/buttons/elite-dungeon-start.png')
-    wait_n_click('./imgs/buttons/elite-dungeon-go-to-menu-chaos.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png')
     
     # Do 200 later
     wait_n_click('./imgs/buttons/elite-dungeon-200.png', wait=1, confidence=0.9)
     wait_n_click('./imgs/buttons/elite-dungeon-create-room.png')
     wait_n_click('./imgs/buttons/confirm.png')
     wait_n_click('./imgs/buttons/elite-dungeon-start.png')
-    wait_n_click('./imgs/buttons/elite-dungeon-go-to-menu.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png')
     
     wait_n_click('./imgs/buttons/back.png')
     return
@@ -188,7 +188,7 @@ def open_daily_dungeon_main(gemColor: str):
     # Do chaos first
     wait_n_click('./imgs/buttons/enter.png')
     wait_n_click('./imgs/buttons/confirm.png')
-    wait_n_click('./imgs/buttons/daily-dungeon-go-to-menu.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png')
     
     # Do normal later
     wait_n_click('./imgs/buttons/daily-dungeon-hell.png')
@@ -205,7 +205,7 @@ def open_daily_dungeon_main(gemColor: str):
         wait_n_click('./imgs/buttons/daily-dungeon-minus.png')
 
     wait_n_click('./imgs/buttons/confirm.png')
-    wait_n_click('./imgs/buttons/daily-dungeon-go-to-menu.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png')
     wait_n_click('./imgs/buttons/back.png')
     return
 
@@ -213,7 +213,7 @@ def open_dimension_invasion():
     wait_n_click('./imgs/buttons/dimension-invasion.png')
     wait_n_click('./imgs/buttons/quick-party-search.png')
     wait_n_click('./imgs/buttons/confirm.png')
-    wait_n_click('./imgs/buttons/dimension-invasion-go-to-menu.png', 600)
+    wait_n_click('./imgs/buttons/go-to-menu.png', 600)
     wait_n_click('./imgs/buttons/back.png')
     return
 
@@ -228,7 +228,7 @@ def open_mini_dungeon():
     wait_n_click('./imgs/buttons/mini-dungeon-final-result-exit.png', timeout=900, wait=5)
     put_cursor_away()
     wait_n_click('./imgs/buttons/ab-confirm.png', wait=2)
-    # locate_n_click('./imgs/buttons/elite-dungeon-go-to-menu.png') # this works too, just in case
+    # locate_n_click('./imgs/buttons/go-to-menu.png') # this works too, just in case
     return
 
 def open_tasks_main(): 
