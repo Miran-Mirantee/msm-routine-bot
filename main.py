@@ -217,6 +217,14 @@ def open_dimension_invasion():
     wait_n_click('./imgs/buttons/back.png')
     return
 
+def open_mulung():
+    wait_n_click('./imgs/buttons/mulung.png')
+    wait_n_click('./imgs/buttons/enter.png')
+    wait_n_click('./imgs/buttons/confirm.png')
+    wait_n_click('./imgs/buttons/go-to-menu.png', 600)
+    wait_n_click('./imgs/buttons/back.png')
+    return
+
 def open_mini_dungeon():
     wait_n_click('./imgs/buttons/mini-dungeon.png')
     put_cursor_away()
@@ -269,12 +277,13 @@ def do_daily_main(gemColor: str, do_daily_quest: bool):
     open_elite_dungeon(None)
     open_daily_dungeon_main(gemColor)
     open_dimension_invasion()
+    open_mulung()
     open_mini_dungeon()
     open_menu()
     open_tasks_main()
     if do_daily_quest:
         open_daily_quest()
-    wait_n_click('./imgs/buttons/close-menu.png',)
+    wait_n_click('./imgs/buttons/close-menu.png')
     open_mail()
     open_menu()
     return
