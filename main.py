@@ -41,11 +41,11 @@ def main():
         do_daily_main(char['gemColor'], char.get('doDailyQuest', True))
     
     # 47.35 mins
-    for char in alt_data:
-        # search_char(char['imgUrl'])
-        print(char['imgUrl'])
-        open_change_character(char['imgUrl'])
-        do_daily_alt(char['doElite'], char['eliteLvl'], char['doCdd'])
+    # for char in alt_data:
+    #     # search_char(char['imgUrl'])
+    #     print(char['imgUrl'])
+    #     open_change_character(char['imgUrl'])
+    #     do_daily_alt(char['doElite'], char['eliteLvl'], char['doCdd'])
     
     end_time = time.time()  # End timer
     elapsed_time = end_time - start_time
@@ -191,21 +191,21 @@ def open_daily_dungeon_main(gemColor: str):
     wait_n_click('./imgs/buttons/go-to-menu.png')
     
     # Do normal later
-    wait_n_click('./imgs/buttons/daily-dungeon-hell.png')
-    # Check if it's weekend or not
-    if weekday_number in [5, 6]:
-        if gemColor == "cyan":
-            wait_n_click('./imgs/buttons/daily-dungeon-cyan.png')
-        elif gemColor == "yellow":
-            wait_n_click('./imgs/buttons/daily-dungeon-yellow.png')
-        wait_n_click('./imgs/buttons/daily-dungeon-option-2.png')
-        wait_n_click('./imgs/buttons/enter.png')
-    else:
-        wait_n_click('./imgs/buttons/enter.png')
-        wait_n_click('./imgs/buttons/daily-dungeon-minus.png')
+    # wait_n_click('./imgs/buttons/daily-dungeon-hell.png')
+    # # Check if it's weekend or not
+    # if weekday_number in [5, 6]:
+    #     if gemColor == "cyan":
+    #         wait_n_click('./imgs/buttons/daily-dungeon-cyan.png')
+    #     elif gemColor == "yellow":
+    #         wait_n_click('./imgs/buttons/daily-dungeon-yellow.png')
+    #     wait_n_click('./imgs/buttons/daily-dungeon-option-2.png')
+    #     wait_n_click('./imgs/buttons/enter.png')
+    # else:
+    #     wait_n_click('./imgs/buttons/enter.png')
+    #     wait_n_click('./imgs/buttons/daily-dungeon-minus.png')
 
-    wait_n_click('./imgs/buttons/confirm.png')
-    wait_n_click('./imgs/buttons/go-to-menu.png')
+    # wait_n_click('./imgs/buttons/confirm.png')
+    # wait_n_click('./imgs/buttons/go-to-menu.png')
     wait_n_click('./imgs/buttons/back.png')
     return
 
@@ -275,6 +275,7 @@ def do_daily_main(gemColor: str, do_daily_quest: bool):
     open_dungeons()
     # open_elite_dungeon_main()
     open_elite_dungeon(None)
+    # open_daily_dungeon()
     open_daily_dungeon_main(gemColor)
     open_dimension_invasion()
     open_mulung()
@@ -308,8 +309,8 @@ def open_farm(farm_image_path: str, farm_image_stop_path: str, solo: bool = Fals
     if found_no_party or solo:  # same as "if found_no_party == True"
         wait_n_click('./imgs/buttons/create.png')
         put_cursor_away()
-        if solo:
-            wait_n_click('./imgs/buttons/permission_party.png')
+        # if solo:
+        #     wait_n_click('./imgs/buttons/permission_party.png')
         wait_n_click('./imgs/buttons/create-orange.png')
         wait('./imgs/buttons/forged.png', confidence=0.85, sleep=1)
         wait_n_click('./imgs/buttons/close-menu.png', wait=3)
@@ -337,8 +338,8 @@ def open_farm(farm_image_path: str, farm_image_stop_path: str, solo: bool = Fals
     # put_cursor_away()
     wait('./imgs/buttons/forged.png', confidence=0.85, sleep=1)
     wait_n_click('./imgs/buttons/close-menu.png', wait=3)
-    wait_n_click('./imgs/buttons/auto-battle.png')
-    wait_n_click('./imgs/buttons/start.png')
+    # wait_n_click('./imgs/buttons/auto-battle.png')
+    # wait_n_click('./imgs/buttons/start.png')
     return
 
 def quit_this_damn_game():
